@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minal Quran Secondary School | Deen & Education</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary: #1a472a; /* Deep Islamic Green */
+            --secondary: #d4af37; /* Gold */
+            --light: #f8f9fa;
+            --dark: #2d3436;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body { background-color: var(--light); color: var(--dark); overflow-x: hidden; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: white; padding: 1rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+        .logo span { color: var(--secondary); }
+
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 25px; }
+        nav ul li a { text-decoration: none; color: var(--dark); font-weight: 500; transition: 0.3s; }
+        nav ul li a:hover { color: var(--secondary); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), 
+                        url('https://images.unsplash.com/photo-1541339907198-e08756ebafe3?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; color: white; padding: 0 20px;
+        }
+
+        .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.2rem; max-width: 800px; margin-bottom: 2rem; }
+
+        .btn {
+            padding: 15px 35px; background: var(--secondary); color: white;
+            text-decoration: none; border-radius: 50px; font-weight: 600;
+            transition: 0.4s; border: none; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn:hover { background: #b8962d; transform: translateY(-3px); }
+
+        /* --- GALLERY SECTION --- */
+        #campus-gallery { padding: 80px 10%; background: white; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-size: 2.5rem; color: var(--primary); }
+        .underline { width: 70px; height: 4px; background: var(--secondary); margin: 10px auto; }
+
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative; height: 250px; border-radius: 15px;
+            overflow: hidden; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        .overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(26, 71, 42, 0.7); display: flex;
+            justify-content: center; align-items: center; opacity: 0; transition: 0.3s;
+        }
+
+        .overlay i { color: white; font-size: 2.5rem; }
+        .gallery-item:hover .overlay { opacity: 1; }
+
+        /* --- LIGHTBOX MODAL --- */
+        .modal {
+            display: none; position: fixed; z-index: 2000;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); justify-content: center; align-items: center;
+        }
+
+        .modal-content { max-width: 80%; max-height: 80%; border-radius: 10px; border: 3px solid var(--secondary); }
+        .close-btn { position: absolute; top: 30px; right: 40px; color: white; font-size: 40px; cursor: pointer; }
+
+        /* --- FOOTER --- */
+        footer { background: var(--primary); color: white; padding: 40px 10%; text-align: center; }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Minal Quran <span>Secondary</span></div>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#campus-gallery">Explore</a></li>
+            <li><a href="#">Admissions</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <h1>Minal Quran Secondary School</h1>
+        <p>Promoting Islam in a Digital Way & Delivering Excellence in Modern Science.</p>
+        <button class="btn" id="exploreBtn">Explore Campus</button>
+    </section>
+
+    <section id="campus-gallery">
+        <div class="section-header">
+            <h2>Campus Gallery</h2>
+            <div class="underline"></div>
+            <p> apne campus ki khubsurti dikhayein.</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1577891729319-f4871c6ec017?auto=format&fit=crop&w=800&q=80')">
+                <img src="C:/Users/Hisan/OneDrive/Desktop/school/schoo.jpeg" alt="School Lab">
+                <div class="overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80')">
+                <img src="C:/Users/Hisan/OneDrive/Desktop/school/lap.jpeg" alt="Classroom">
+                <div class="overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1524178232363-1fb28f74b55a?auto=format&fit=crop&w=800&q=80')">
+                <img src="C:/Users/Hisan/OneDrive/Desktop/school/WhatsApp Image 2026-02-08 at 7.33.42 PM (1).jpeg" alt="Library">
+                <div class="overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+            
+            </div>
+    </section>
+
+    <div id="lightbox" class="modal">
+        <span class="close-btn" onclick="closeLightbox()">&times;</span>
+        <img id="lightbox-img" class="modal-content">
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Minal Quran Secondary School | Designed with AWAIS MUGhal</p>
+    </footer>
+
+    <script>
+        // 1. Smooth Scroll for Explore Button
+        const exploreBtn = document.getElementById('exploreBtn');
+        exploreBtn.addEventListener('click', () => {
+            const gallerySection = document.getElementById('campus-gallery');
+            const offset = 80; // height of the navbar
+            const bodyRect = document.body.getBoundingClientRect().top;
+            const elementRect = gallerySection.getBoundingClientRect().top;
+            const elementPosition = elementRect - bodyRect;
+            const offsetPosition = elementPosition - offset;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+        });
+
+        // 2. Lightbox Functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        function openLightbox(src) {
+            lightbox.style.display = 'flex';
+            lightboxImg.src = src;
+        }
+
+        function closeLightbox() {
+            lightbox.style.display = 'none';
+        }
+
+        // Close modal on background click
+        window.onclick = function(event) {
+            if (event.target == lightbox) {
+                closeLightbox();
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery |  Minhaj UL Quran Secondary School</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #1a472a; --secondary: #d4af37; --light: #f8f9fa; }
+        body { font-family: 'Poppins', sans-serif; background: var(--light); margin: 0; }
+        
+        .gallery-header {
+            text-align: center; padding: 50px 20px; background: white;
+        }
+        .gallery-header h1 { color: var(--primary); font-size: 2.5rem; }
+
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px; padding: 20px 10%;
+        }
+
+        .gallery-item {
+            position: relative; overflow: hidden; border-radius: 12px; height: 250px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%; height: 100%; object-fit: cover; transition: 0.5s;
+        }
+
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        .overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: rgba(26, 71, 42, 0.8); color: white;
+            padding: 15px; transform: translateY(100%); transition: 0.3s;
+        }
+
+        .gallery-item:hover .overlay { transform: translateY(0); }
+    </style>
+</head>
+<body>
+    <div class="gallery-header">
+        <h1>School Gallery</h1>
+        <p>Capturing moments of learning, joy, and success.</p>
+    </div>
+
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="C:/Users/Hisan/OneDrive/Desktop/school/WhatsApp Image 2026-02-08 at 7.33.42 PM (1).jpeg" alt="School Event">
+            <div class="overlay">Annual Prize Distribution</div>
+        </div>
+        <div class="gallery-item">
+            <img src="C:/Users/Hisan/OneDrive/Desktop/school/lap.jpeg" alt="Classroom">
+            <div class="overlay">Modern Science Lab</div>
+        </div>
+        <div class="gallery-item">
+            <img src="C:/Users/Hisan/OneDrive/Desktop/school/WhatsApp Image 2026-02-08 at 7.33.42 PM.jpeg" alt="Sports">
+            <div class="overlay">Sports Day 2024</div>
+        </div>
+        <div class="gallery-item">
+            <img src="C:/Users/Hisan/OneDrive/Desktop/school/quran.jpeg" alt="Quran Class">
+            <div class="overlay">Hifz Graduation Ceremony</div>
+        </div>
+        </div>
+</body>
+</html>
